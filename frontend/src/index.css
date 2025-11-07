@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans antialiased;
+  }
+
+    /* FIX: Datetime picker overflow */
+  input[type="datetime-local"] {
+    font-size: 16px !important; /* Prevents iOS zoom */
+  }
+}
+
+/* ADD THIS SECTION */
+@layer utilities {
+  /* Ensure datetime picker stays within viewport */
+  .datetime-input-container {
+    position: relative;
+    overflow: visible;
+    z-index: 10;
+  }
+  
+  /* Mobile-specific fixes for datetime picker */
+  @media (max-width: 640px) {
+    /* Ensure page can scroll when picker is open */
+    body:has(input[type="datetime-local"]:focus) {
+      overflow-y: auto !important;
+      position: relative;
+    }
+    
+    /* Prevent picker from being cut off */
+    input[type="datetime-local"]:focus {
+      position: relative;
+      z-index: 50;
+    }
+  }
+}
+
+@theme {
+  --color-primary-50:  #f0faff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9; /* you can change this */
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
+}
+
+@layer components {
+  /* Custom component classes if needed */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary-500 text-white font-medium rounded-lg hover:bg-primary-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  
+  .input-field {
+    @apply w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 transition-shadow;
+  }
+  
+  .card-hover {
+    @apply hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200;
+  }
+}
